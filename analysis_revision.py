@@ -247,6 +247,15 @@ for gamma in [1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 2.0]:
     sens.append({'Analysis': f'S4: Gamma={gamma}', 'Estimate': f'D+={D_plus}/{D_disc}',
                  'CI': f'p_upper={p_upper:.4f}', 'p': round(p_val, 4)})
 
+# E-value for the doubly-robust association (VanderWeele & Ding 2017;
+# common outcome => approximate the risk ratio by sqrt(OR))
+def _evalue(rr_or):
+    rr = rr_or ** 0.5
+    return rr + (rr * (rr - 1)) ** 0.5
+E_point, E_ci = _evalue(or_dr), _evalue(ci_dr[0])
+sens.append({'Analysis': 'S4: E-value (point; CI limit)',
+             'Estimate': f'{E_point:.2f}; {E_ci:.2f}', 'CI': '-', 'p': '-'})
+
 # S5 / S6 cross-validation (unadjusted difference in accident proportion)
 cv = {}
 for fn, lbl in [('koshs9_raw.csv', 'S5: 9th KOSHS'), ('koshs10_raw.csv', 'S6: 10th KOSHS')]:
@@ -272,6 +281,7 @@ canon = {
     'S1_OR': round(or_dr, 3), 'S1_CI': [round(ci_dr[0], 3), round(ci_dr[1], 3)], 'S1_p': round(fit_dr.pvalues[-1], 4),
     'S2_OR': round(or_fs, 3), 'S2_CI': [round(ci_fs[0], 3), round(ci_fs[1], 3)],
     'S4_rosenbaum': rosen, 'S4_Dplus': D_plus, 'S4_Ddisc': D_disc,
+    'S1_Evalue': round(E_point, 3), 'S1_Evalue_CI': round(E_ci, 3),
     'S5_diff': cv['S5: 9th KOSHS'][0], 'S5_p': cv['S5: 9th KOSHS'][1],
     'S6_diff': cv['S6: 10th KOSHS'][0], 'S6_p': cv['S6: 10th KOSHS'][1],
     'env': ENV, 'input_sha256_12': sha, 'timestamp': TS,

@@ -40,6 +40,8 @@
   },
   "S4_Dplus": 239,
   "S4_Ddisc": 407,
+  "S1_Evalue": 1.635,
+  "S1_Evalue_CI": 1.337,
   "S5_diff": 0.0995,
   "S5_p": 0.0,
   "S6_diff": 0.023,
