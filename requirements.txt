@@ -1,0 +1,9 @@
+# Tested with Python 3.10. Exact versions used for the canonical run are recorded
+# in canonical_values.json ("env"). scikit-learn >= 1.6 reproduces the reported
+# numbers (see README, reproducibility note).
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.6
+statsmodels>=0.14
+scipy>=1.10
+matplotlib>=3.7

@@ -1,0 +1,13 @@
+# Confidential survey microdata — never commit
+output/
+*.dta
+*.sav
+analytic_sample.csv
+*_raw.csv
+propensity_scores.csv
+matched_pairs.csv
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

@@ -1,0 +1,49 @@
+{
+  "psm_covariates": [
+    "log_workers",
+    "hazard_count",
+    "safety_culture",
+    "b_shift",
+    "b_night",
+    "b_ptnr",
+    "b_contract",
+    "b_saf_dept",
+    "b_sup_aware",
+    "b_sup_comp",
+    "b_conf_space",
+    "b_musc_burd",
+    "r_eld_tot",
+    "r_frgn_tot",
+    "r_fem_tot"
+  ],
+  "n_analytic": 9299,
+  "n_treated": 7562,
+  "n_control": 1737,
+  "flow": [
+    [
+      "Raw sample (7th WES 2024)",
+      20262
+    ],
+    [
+      "Missing/invalid treatment",
+      5752
+    ],
+    [
+      "Valid treatment",
+      14510
+    ],
+    [
+      "Missing covariates",
+      5211
+    ],
+    [
+      "Final analytic sample",
+      9299
+    ]
+  ],
+  "cronbach_alpha": 0.972,
+  "constant_vars_removed": [
+    "b_saf_sup"
+  ],
+  "near_constant_vars": []
+}
