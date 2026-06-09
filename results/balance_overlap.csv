@@ -1,0 +1,16 @@
+Variable,SMD_unweighted,SMD_overlap
+log_workers,1.192,0.0013
+hazard_count,0.786,0.0005
+safety_culture,0.493,0.0001
+b_shift,0.629,0.0007
+b_night,0.618,-0.0005
+b_ptnr,0.273,-0.0
+b_contract,-0.014,-0.0
+b_saf_dept,0.677,0.0049
+b_sup_aware,0.209,0.0005
+b_sup_comp,0.185,-0.0008
+b_conf_space,0.72,0.0007
+b_musc_burd,0.532,0.0003
+r_eld_tot,-0.101,0.0
+r_frgn_tot,-0.113,-0.0002
+r_fem_tot,-0.155,-0.0002

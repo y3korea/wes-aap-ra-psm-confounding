@@ -40,18 +40,40 @@
   },
   "S4_Dplus": 239,
   "S4_Ddisc": 407,
+  "S1_Evalue": 1.636,
+  "S1_Evalue_CI": 1.336,
   "S5_diff": 0.0995,
   "S5_p": 0.0,
   "S6_diff": 0.023,
   "S6_p": 0.0215,
+  "ATO_any": 0.0553,
+  "ATO_any_CI": [
+    0.0317,
+    0.0781
+  ],
+  "ATO_any_p": 0.0,
+  "ATO_victims": 0.142,
+  "ATO_victims_CI": [
+    0.0985,
+    0.1814
+  ],
+  "ATO_rate": 1.0235,
+  "ATO_rate_CI": [
+    0.5711,
+    1.4814
+  ],
+  "ESS_total": 5121.9,
+  "ESS_treated": 3504.3,
+  "ESS_control": 1617.6,
+  "max_abs_wSMD": 0.0049,
   "env": {
-    "python": "3.13.6",
-    "numpy": "2.2.0",
-    "pandas": "2.3.3",
-    "scikit-learn": "1.6.1",
-    "statsmodels": "0.14.6",
-    "scipy": "1.17.1"
+    "python": "3.10.14",
+    "numpy": "2.2.6",
+    "pandas": "2.3.1",
+    "scikit-learn": "1.7.1",
+    "statsmodels": "0.14.5",
+    "scipy": "1.15.3"
   },
   "input_sha256_12": "d50746bee45f",
-  "timestamp": "20260525_2246"
+  "timestamp": "20260609_1312"
 }

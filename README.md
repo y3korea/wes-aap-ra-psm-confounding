@@ -17,12 +17,11 @@ risk) compounded by a **structural positivity violation** (99.5 % RA rate among
 
 | Path | Description |
 |------|-------------|
-| `analysis_revision.py` | End-to-end pipeline: propensity score → 1:1 nearest-neighbour caliper matching → bootstrap ATT → six sensitivity analyses (S1–S6) → self-check against `canonical_values.json`. |
-| `make_figures.py` | Regenerates the manuscript figures (CONSORT flow, PS distribution + Love plot, ATT forest) from the run outputs. |
+| `analysis_revision.py` | End-to-end pipeline: propensity score → 1:1 nearest-neighbour caliper matching → bootstrap ATT → six sensitivity analyses (S1–S6) → **overlap weighting (ATO; Li, Morgan & Zaslavsky 2018)** → self-check against `canonical_values.json`. |
 | `canonical_values.json` | The durable "source of truth": every headline number in the manuscript, with the analysis environment stamp. |
 | `preprocess_meta.json` | Covariate list, sample-flow counts, Cronbach's α, constant variable removed. |
-| `results/` | Aggregate output tables (descriptive, balance, ATT, sensitivity, stratified) — group-level statistics only. |
-| `figures/` | Publication figures (PDF + PNG). |
+| `results/` | Aggregate output tables (descriptive, balance, ATT, sensitivity, stratified, **overlap weighting**) — group-level statistics only. |
+| `figures/` | Publication figures (vector PDF + 300 dpi PNG): Fig 1 conceptual framework (causal DAG + positivity), Fig 2 CONSORT flow, Fig 3 PS distribution + Love plot, Fig 4 ATT forest, Fig 5 overlap weighting, and a graphical abstract. Provided pre-rendered. |
 | `requirements.txt` | Python dependencies. |
 
 ## Data availability
