@@ -2,7 +2,7 @@
 
 Reproducible analysis code for:
 
-> Heo S, Choi T, Choi W. **Confounding by indication in evaluating mandatory risk
+> Choi T, Heo S, Choi W. **Confounding by indication in evaluating mandatory risk
 > assessment policy: A propensity score matching analysis of 9,299 Korean
 > establishments.** (Submitted to *Accident Analysis & Prevention*.)
 
