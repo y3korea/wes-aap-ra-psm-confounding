@@ -6,6 +6,7 @@ analytic_sample.csv
 *_raw.csv
 propensity_scores.csv
 matched_pairs.csv
+canonical_artifacts/
 # Python
 __pycache__/
 *.pyc

@@ -1,0 +1,16 @@
+Variable,ridge_coef_std
+log_workers,0.9329
+hazard_count,0.3136
+safety_culture,0.4604
+b_shift,0.1086
+b_night,0.1692
+b_ptnr,0.032
+b_contract,-0.0042
+b_saf_dept,0.7662
+b_sup_aware,0.0512
+b_sup_comp,-0.0436
+b_conf_space,0.346
+b_musc_burd,0.1681
+r_eld_tot,0.0478
+r_frgn_tot,-0.1202
+r_fem_tot,-0.1311

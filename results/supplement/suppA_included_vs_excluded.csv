@@ -1,0 +1,14 @@
+Variable,Included_mean,Excluded_mean,Excluded_nonmissing_n,SMD_inc_vs_exc
+RA implemented,0.813,0.44,5211,0.837
+Any accident,0.375,0.15,5211,0.528
+Total victims (3-yr),2.014,0.206,5211,0.103
+Workers (midpoint),49.43,10.518,5211,1.05
+Log workers,3.403,2.056,5211,1.426
+Hazard count,0.803,0.249,5211,0.921
+Safety culture,4.201,4.002,5211,0.277
+Female workers %,22.577,24.418,5211,-0.079
+Size 1-4 (%),5.7,46.4,5211,
+Size 5-19 (%),39.0,45.2,5211,
+Size 20-49 (%),23.3,6.8,5211,
+Size 50-99 (%),15.0,1.1,5211,
+Size 100+ (%),16.9,0.5,5211,

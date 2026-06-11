@@ -17,11 +17,13 @@ risk) compounded by a **structural positivity violation** (99.5 % RA rate among
 
 | Path | Description |
 |------|-------------|
-| `analysis_revision.py` | End-to-end pipeline: propensity score → 1:1 nearest-neighbour caliper matching → bootstrap ATT → six sensitivity analyses (S1–S6) → **overlap weighting (ATO; Li, Morgan & Zaslavsky 2018)** → self-check against `canonical_values.json`. |
+| `0_extract.ipynb` / `1_preprocess.ipynb` / `2_analysis.ipynb` | The notebook pipeline (extraction → variable construction/analytic sample → PSM + ATT + sensitivity + all publication figures). Sanitised for release: outputs cleared; set `KOSHA_BASE` (or run from the project root). `2_analysis` includes a **scikit-learn version guard**, a **canonical-artifact loader** (see Reproducibility note), and an on-screen **`[CANONICAL CHECK] PASS/DRIFT`** verdict against `canonical_values.json`. |
+| `analysis_revision.py` | End-to-end script pipeline: propensity score → 1:1 nearest-neighbour caliper matching → bootstrap ATT → six sensitivity analyses (S1–S6) → **overlap weighting (ATO; Li, Morgan & Zaslavsky 2018)** → self-check against `canonical_values.json`. Also **persists `propensity_scores.csv` + `matched_pairs.csv`** (the canonical artifacts). |
+| `analysis_supplement.py` | Revision/referee-proofing analyses (2026-06): attrition diagnostics, **multiple imputation (m = 10)** and **selection IPW** for differential complete-case loss, survey-design weighting, fatality outcome, worker-count midpoint and **logit-caliper** checks, 14-covariate (no hazard aggregate) re-run, overlap-population profile, PS collinearity diagnostics. Validates its variable reconstruction against the analytic file before reporting anything. |
 | `canonical_values.json` | The durable "source of truth": every headline number in the manuscript, with the analysis environment stamp. |
 | `preprocess_meta.json` | Covariate list, sample-flow counts, Cronbach's α, constant variable removed. |
-| `results/` | Aggregate output tables (descriptive, balance, ATT, sensitivity, stratified, **overlap weighting**) — group-level statistics only. |
-| `figures/` | Publication figures (vector PDF + 300 dpi PNG): Fig 1 conceptual framework (causal DAG + positivity), Fig 2 CONSORT flow, Fig 3 PS distribution + Love plot, Fig 4 ATT forest, Fig 5 overlap weighting, and a graphical abstract. Provided pre-rendered. |
+| `results/` | Aggregate output tables (descriptive, balance, ATT, sensitivity, stratified, **overlap weighting**) — group-level statistics only. `results/supplement/` holds the revision-analysis outputs (attrition, MI/IPW, equipoise profile, stratified CIs, PS diagnostics). |
+| `figures/` | Publication figures (vector PDF + 300 dpi PNG): Fig 1 conceptual framework (causal DAG **with the reverse-causation path Y→A** + positivity), Fig 2 sample-flow diagram, Fig 3 PS distribution + Love plot, Fig 4 overlap weighting, and a graphical abstract. Provided pre-rendered. |
 | `requirements.txt` | Python dependencies. |
 
 ## Data availability
@@ -50,8 +52,10 @@ output/pooled_raw/koshs10_raw.csv
 
 ```bash
 python -m pip install -r requirements.txt
-python analysis_revision.py      # writes output/analysis_output/run_revised_<timestamp>/
-python make_figures.py           # writes figures/ (after analysis_revision.py has run)
+python analysis_revision.py        # full pipeline; writes output/analysis_output/run_revised_<ts>/
+python analysis_supplement.py      # revision analyses (requires the canonical artifacts, below)
+# or run the notebooks 0 → 1 → 2 (each 2_analysis run writes a self-contained
+# output/<date>/run_<time>/ folder with every table and publication figure)
 ```
 
 `analysis_revision.py` prints a **MANUSCRIPT SYNC MAP** (the exact strings, at
@@ -62,12 +66,24 @@ run it asserts the new numbers reproduce it (PASS/FAIL).
 ## Reproducibility note
 
 The propensity score is fitted with L2-regularised `sklearn`
-`LogisticRegression(C=1.0, solver='lbfgs')`, whose solver drifts slightly across
-`scikit-learn` versions: the original run (scikit-learn 1.3) gave
-ATT(any-accident) = 0.0583; scikit-learn ≥ 1.6 gives 0.0575. The matched-pair
-**count (1,234)**, **caliper (0.0353)**, **balance (13/15)**, and all adjusted
-estimates (S1–S6) are version-stable; only the raw paired-mean ATT moves in the
-third decimal. Seed = 42, bootstrap B = 2,000.
+`LogisticRegression(C=1.0, solver='lbfgs')`. The fitted scores are sensitive at
+the ~1e-15 level to the numerical environment — both the `scikit-learn` version
+(< 1.6 vs ≥ 1.6) **and the platform BLAS** (e.g., Colab linux/x86 vs macOS/arm64).
+Because 1:1 matching is discrete, that 1e-15 perturbation can flip a single
+tie-boundary pair (1,234 pairs, D⁺ 239/407 → 240/408) and move the paired-mean
+ATT between 0.0575 and 0.0583. Smooth estimands are unaffected: the full-sample
+regression, cross-validation contrasts, and **overlap-weighted (ATO) estimates
+are bit-identical across platforms**.
+
+**Canonical-artifact pinning (the definitive fix).** `analysis_revision.py`
+persists `propensity_scores.csv` and `matched_pairs.csv`. Placing those two files
+(plus `canonical_values.json`) in a `canonical_artifacts/` folder at the project
+root makes `2_analysis.ipynb` load the pinned scores and pairs instead of
+refitting, so **every environment reproduces the manuscript numbers exactly**,
+and the notebook prints `[CANONICAL CHECK] PASS`. The artifacts are
+establishment-level derivatives of the confidential microdata and are therefore
+**not distributed** here — regenerate them with one `analysis_revision.py` run
+after obtaining the data. Seed = 42, bootstrap B = 2,000.
 
 ## Citation
 

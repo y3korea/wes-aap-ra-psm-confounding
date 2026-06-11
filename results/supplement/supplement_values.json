@@ -1,0 +1,311 @@
+{
+ "validation": {
+  "max_abs_diff": {
+   "treatment": 0.0,
+   "log_workers": 0.0,
+   "hazard_count": 0.0,
+   "b_shift": 0.0,
+   "b_night": 0.0,
+   "b_ptnr": 0.0,
+   "b_contract": 0.0,
+   "b_saf_dept": 0.0,
+   "b_sup_aware": 0.0,
+   "b_sup_comp": 0.0,
+   "b_conf_space": 0.0,
+   "b_musc_burd": 0.0,
+   "r_eld_tot": 0.0,
+   "r_frgn_tot": 0.0,
+   "r_fem_tot": 0.0,
+   "any_accident": 0.0,
+   "total_victims_3yr": 0.0,
+   "accident_rate": 1.1368683772161603e-13,
+   "total_deaths_3yr": 0.0,
+   "n_workers": 0.0,
+   "safety_culture_all": 8.881784197001252e-16,
+   "safety_culture_strict": 8.881784197001252e-16
+  },
+  "safety_culture_variant": "safety_culture_all"
+ },
+ "attrition": {
+  "N_total": 20262,
+  "N_missing_trt": 5752,
+  "N_known_trt": 14510,
+  "N_complete": 9299,
+  "N_excluded_cov": 5211,
+  "trt_share_known": 0.6790489317711923,
+  "trt_share_complete": 0.8132057210452737,
+  "trt_share_excluded": 0.43964690078679713,
+  "excl_rate_treated": 0.23251801481782197,
+  "excl_rate_control": 0.6270130985613056,
+  "missing_trt_size_dist": {
+   "1-4": 58.8,
+   "5-19": 36.8,
+   "20-49": 4.0,
+   "50-99": 0.3,
+   "100+": 0.1
+  },
+  "known_trt_size_dist": {
+   "1-4": 20.3,
+   "5-19": 41.2,
+   "20-49": 17.4,
+   "50-99": 10.0,
+   "100+": 11.0
+  },
+  "top_missing_covariates": [
+   {
+    "Covariate": "b_sup_aware",
+    "pct_missing_treated": 19.1,
+    "pct_missing_control": 59.4
+   },
+   {
+    "Covariate": "b_sup_comp",
+    "pct_missing_treated": 19.1,
+    "pct_missing_control": 59.4
+   },
+   {
+    "Covariate": "b_musc_burd",
+    "pct_missing_treated": 6.1,
+    "pct_missing_control": 8.7
+   }
+  ]
+ },
+ "ipw": {
+  "OR": 1.259783912403655,
+  "CI": [
+   1.0696493635240802,
+   1.5023583489100092
+  ],
+  "B_effective": 1000
+ },
+ "mi": {
+  "OR": 1.3545087849481854,
+  "CI": [
+   1.2140530438912538,
+   1.5112140756398023
+  ],
+  "m": 10
+ },
+ "weights_desc": {
+  "wt1_sum_analytic": 96730.55450088801,
+  "wt2_sum_analytic": 6094.760417865999,
+  "wt1_sum_raw": 321580.235742157,
+  "wt2_sum_raw": 20261.999965848
+ },
+ "weighted": {
+  "crude_diff": 0.14061635476882012,
+  "crude_diff_CI": [
+   0.11771528618347901,
+   0.16368428263479162
+  ],
+  "OR": 1.28274592729198,
+  "OR_CI": [
+   1.088301002119009,
+   1.4962096262395366
+  ],
+  "unweighted_crude_diff": 0.2341354075166305
+ },
+ "pairs_selfcheck_ATT_any": 0.05753646677471637,
+ "deaths": {
+  "n_estab_with_death_analytic": 100,
+  "total_deaths_analytic": 132.0,
+  "deaths_treated_matched": 2.0,
+  "deaths_control_matched": 3.0,
+  "n_with_death_treated_matched": 2,
+  "n_with_death_control_matched": 3,
+  "ATT_any_death": -0.0008103727714748784,
+  "ATT_any_death_CI": [
+   -0.004051863857374392,
+   0.0024311183144246355
+  ],
+  "ATT_any_death_p": 0.82,
+  "ATO_any_death": 0.0016787841642921099,
+  "any_death_rate_treated_full": 0.01282729436656969,
+  "any_death_rate_control_full": 0.0017271157167530224
+ },
+ "midpoint": {
+  "mid120": {
+   "ATT_rate": 1.1223921028184198,
+   "CI": [
+    0.5138201426464168,
+    1.7966577680153644
+   ],
+   "p": 0.0
+  },
+  "mid200": {
+   "ATT_rate": 1.1237427241042113,
+   "CI": [
+    0.5146845402693235,
+    1.7983523011481106
+   ],
+   "p": 0.0
+  },
+  "mid150_base": {
+   "ATT_rate": 1.1230674134613154,
+   "CI": [
+    0.5142523414578701,
+    1.7980377624568111
+   ],
+   "p": 0.0
+  }
+ },
+ "logit_caliper": {
+  "caliper_logit": 0.2707193290759387,
+  "N_pairs": 1234,
+  "ATT_any": 0.05753646677471637,
+  "CI": [
+   0.02593192868719611,
+   0.08752025931928688
+  ],
+  "p": 0.0,
+  "balanced": "13/15"
+ },
+ "equipoise": {
+  "size_profile": [
+   {
+    "Size": "1-4",
+    "share_unweighted_pct": 5.7,
+    "share_overlap_weighted_pct": 10.8
+   },
+   {
+    "Size": "5-19",
+    "share_unweighted_pct": 39.0,
+    "share_overlap_weighted_pct": 65.6
+   },
+   {
+    "Size": "20-49",
+    "share_unweighted_pct": 23.3,
+    "share_overlap_weighted_pct": 19.3
+   },
+   {
+    "Size": "50-99",
+    "share_unweighted_pct": 15.0,
+    "share_overlap_weighted_pct": 3.4
+   },
+   {
+    "Size": "100+",
+    "share_unweighted_pct": 16.9,
+    "share_overlap_weighted_pct": 0.9
+   }
+  ],
+  "wmean_log_workers": 2.6982863333848406,
+  "wmean_workers_midpoint": 18.671642340551383,
+  "wmean_hazard_count": 0.4287348919580187,
+  "wmean_safety_culture": 4.016178066646581,
+  "unw_mean_log_workers": 3.403157921349319
+ },
+ "stratified": [
+  {
+   "Size": "1-4",
+   "n_treated": 156,
+   "n_control": 129,
+   "diff": 0.007,
+   "CI_lo": -0.07,
+   "CI_hi": 0.08
+  },
+  {
+   "Size": "5-19",
+   "n_treated": 781,
+   "n_control": 848,
+   "diff": 0.052,
+   "CI_lo": 0.013,
+   "CI_hi": 0.091
+  },
+  {
+   "Size": "20-49",
+   "n_treated": 235,
+   "n_control": 226,
+   "diff": 0.099,
+   "CI_lo": 0.011,
+   "CI_hi": 0.184
+  },
+  {
+   "Size": "50-99",
+   "n_treated": 52,
+   "n_control": 23,
+   "diff": 0.037,
+   "CI_lo": -0.199,
+   "CI_hi": 0.246
+  },
+  {
+   "Size": "100+",
+   "n_treated": 10,
+   "n_control": 8,
+   "diff": null,
+   "CI_lo": null,
+   "CI_hi": null
+  }
+ ],
+ "victims_dist": {
+  "treated_median": 0.0,
+  "treated_p75": 1.0,
+  "treated_p99": 22.0,
+  "treated_max": 1441.0,
+  "control_median": 0.0,
+  "control_p75": 0.0,
+  "control_p99": 3.0,
+  "control_max": 6.0
+ },
+ "ps_refit_max_dev_from_locked": 1.1102230246251565e-16,
+ "ps_diag": {
+  "ridge_coef": {
+   "log_workers": 0.9329219982639797,
+   "hazard_count": 0.3136449345309336,
+   "safety_culture": 0.4604163276598178,
+   "b_shift": 0.10857935163627472,
+   "b_night": 0.1692190012465106,
+   "b_ptnr": 0.03197533271079752,
+   "b_contract": -0.004155322858473672,
+   "b_saf_dept": 0.7662212076350243,
+   "b_sup_aware": 0.051248054697756354,
+   "b_sup_comp": -0.04356618105921244,
+   "b_conf_space": 0.34597863466083156,
+   "b_musc_burd": 0.1680947821269216,
+   "r_eld_tot": 0.04784882051229826,
+   "r_frgn_tot": -0.1202485663487451,
+   "r_fem_tot": -0.13106172784706463
+  },
+  "vif": {
+   "hazard_count": Infinity,
+   "b_conf_space": Infinity,
+   "b_musc_burd": Infinity,
+   "b_saf_dept": 1.7636700719245881
+  },
+  "corr_hazard_conf": 0.7494891653369324,
+  "corr_hazard_musc": 0.8321445650911828,
+  "hazard_eq_sum_two": true
+ },
+ "drop_hazard_count": {
+  "caliper": 0.03533036573200482,
+  "N_pairs": 1236,
+  "ATT_any": 0.04692556634304207,
+  "CI": [
+   0.016161003236245954,
+   0.0801173139158575
+  ],
+  "p": 0.004,
+  "balanced": "13/14"
+ },
+ "candidate_screen_valid_pct": {
+  "b_overtime": 1.0,
+  "b_saf_com": 0.347,
+  "b_saf_mgr": 0.311,
+  "b_hlth_mgr": 0.301,
+  "b_saf_rep": 0.282,
+  "b_saf_sup": 0.951,
+  "log_workers": 1.0,
+  "hazard_count": 1.0,
+  "safety_culture": 1.0,
+  "b_shift": 1.0,
+  "b_night": 1.0,
+  "b_ptnr": 1.0,
+  "b_contract": 1.0,
+  "b_saf_dept": 1.0,
+  "b_sup_aware": 0.68,
+  "b_sup_comp": 0.68,
+  "b_conf_space": 1.0,
+  "b_musc_burd": 0.931,
+  "r_eld_tot": 1.0,
+  "r_frgn_tot": 1.0,
+  "r_fem_tot": 1.0
+ }
+}
